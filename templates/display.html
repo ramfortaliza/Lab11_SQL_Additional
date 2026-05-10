@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="split-container">
+        <div class="left-side">
+            <h1 style="font-weight: 800;">Update Profile</h1>
+            
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                {% for message in messages %}
+                    <p style="color: #1877f2; font-size: 14px;">{{ message }}</p>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+            <form method="POST" enctype="multipart/form-data" style="width: 100%;">
+                <input type="text" name="display_name" placeholder="Name">
+                <div class="upload-box">
+                    <p style="margin: 0 0 10px 0; color: #666; font-size: 14px;">Profile Picture</p>
+                    <input type="file" name="profile_pic" accept=".jpg,.jpeg,.png">
+                </div>
+                <button type="submit" class="btn-save">Done & Save</button>
+            </form>
+        </div>
+        <div class="right-side">
+            <h1 style="font-weight: 800; margin-bottom: 30px;">Profile Dashboard</h1>
+            <div class="gallery">
+                {% for user in users %}
+                <div class="card">
+                    <img src="{{ url_for('static', filename='uploads/' + user.image_filename) }}">
+                    <p style="margin-top: 15px; font-weight: bold; font-size: 18px;">{{ user.display_name }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
